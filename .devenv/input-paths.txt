@@ -1,0 +1,7 @@
+/home/dev/Projects/FaceIP/.devenv/flake.json
+/home/dev/Projects/FaceIP/.devenv.flake.nix
+/home/dev/Projects/FaceIP/.env
+/home/dev/Projects/FaceIP/devenv.local.nix
+/home/dev/Projects/FaceIP/devenv.lock
+/home/dev/Projects/FaceIP/devenv.nix
+/home/dev/Projects/FaceIP/devenv.yaml
