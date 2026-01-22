@@ -243,7 +243,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           Enroll New Face
         </h1>
         
-        <div className="bg-white rounded-lg shadow-md p-6 max-w-md mx-auto">
+        <div className="bg-black rounded-lg shadow-md p-6 max-w-md mx-auto">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -254,7 +254,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Enter username"
-                className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full px-3 py-2 border border-gray-700 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 required
               />
             </div>
@@ -324,7 +324,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                           autoPlay 
                           playsInline 
                           muted
-                          className="rounded-lg w-full max-w-xs border border-gray-300"
+                          className="rounded-lg w-full max-w-xs border border-gray-600"
                           style={{ display: 'block', visibility: 'visible', width: '100%', height: 'auto' }}
                           onCanPlay={() => console.log('Video can play')}
                           onPlaying={() => console.log('Video is playing')}
@@ -402,7 +402,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           </form>
           
           {result && (
-            <div className={`mt-6 p-4 rounded-lg ${result.success ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`}>
+            <div className={`mt-6 p-4 rounded-lg ${result.success ? 'bg-green-100 text-green-800' : 'bg-red-50 text-red-800'}`}>
               <p>{result.message}</p>
             </div>
           )}

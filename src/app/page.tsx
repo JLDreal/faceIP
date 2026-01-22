@@ -68,10 +68,10 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center p-24">
       <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-4xl font-bold">
+          <h1 className="text-4xl font-bold flex text-center">
             Face ID Recognition
           </h1>
-          <ThemeToggle />
+         
         </div>
         
         <div className="bg-card rounded-lg shadow-md p-6 max-w-md mx-auto border">

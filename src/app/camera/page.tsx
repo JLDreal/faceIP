@@ -8,6 +8,7 @@ export default function CameraPage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [hasPhoto, setHasPhoto] = useState(false);
   const [image, setImage] = useState<string | null>(null);
+  const [snap, setSnap] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -26,6 +27,7 @@ export default function CameraPage() {
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         streamRef.current = stream;
+        setSnap(true);
       }
     } catch (err) {
       console.error('Error accessing camera:', err);
@@ -40,6 +42,7 @@ export default function CameraPage() {
     if (videoRef.current && canvasRef.current) {
       const video = videoRef.current;
       const canvas = canvasRef.current;
+      setSnap(false)
       
       if (video.readyState < video.HAVE_CURRENT_DATA) {
         setResult({ 
@@ -127,6 +130,7 @@ export default function CameraPage() {
   React.useEffect(() => {
     return () => {
       stopCamera();
+      setSnap(false);
     };
   }, []);
 
@@ -137,7 +141,7 @@ export default function CameraPage() {
           Face ID Recognition - Camera
         </h1>
         
-        <div className="bg-white rounded-lg shadow-md p-6 max-w-md mx-auto">
+        <div className="bg-black rounded-lg shadow-md p-6 max-w-md mx-auto">
           {!hasPhoto ? (
             <div className="space-y-6">
               <div>
@@ -151,7 +155,7 @@ export default function CameraPage() {
                     autoPlay 
                     playsInline 
                     muted
-                    className="rounded-lg w-full max-w-xs border border-gray-300"
+                    className="rounded-lg w-full max-w-xs border border-gray-800"
                   />
                 </div>
               </div>
@@ -159,7 +163,7 @@ export default function CameraPage() {
               <canvas ref={canvasRef} style={{ display: 'none' }} />
               
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                {!streamRef.current ? (
+                {!snap ? (
                   <button
                     onClick={startCamera}
                     className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
@@ -215,7 +219,7 @@ export default function CameraPage() {
           )}
           
           {result && (
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+            <div className="mt-6 p-4 bg-gray-800 rounded-lg">
               {result.username ? (
                 <div>
                   <p className="text-lg">
